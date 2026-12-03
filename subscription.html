@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  SHUV SITE: managing a subscription (subscription.html)
+  One responsive file for phone AND desktop, like every other page here.
+  Shared across the site: header, phone menu and footer (marked below; keep them in sync),
+  plus css/shuv.css and js/shuv.js.
+
+  WHY THIS PAGE EXISTS. Shuv never takes the money: Apple and Google bill for
+  Pro, so cancelling happens in a store account and not in our app, and
+  restoring asks the store rather than us. People look for both on a website
+  before they think to look in an app, and "how do I cancel" being hard to
+  find is how a subscription turns into a complaint.
+
+  Written to be read by somebody who is annoyed. Steps are numbered, the
+  store names are spelled as the stores spell them, and the thing people
+  actually want to know first — deleting the app does not cancel anything —
+  is above the steps rather than in a note under them.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage your subscription | Shuv</title>
+  <meta name="description" content="How to cancel or restore Shuv Pro on iPhone and Android.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://shuvskate.com/subscription.html">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shuv">
+  <meta property="og:title" content="Manage your subscription | Shuv">
+  <meta property="og:description" content="Cancel or restore Shuv Pro on iPhone and Android.">
+  <meta property="og:url" content="https://shuvskate.com/subscription.html">
+  <meta property="og:image" content="https://shuvskate.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/Michroma-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/shuv.css">
+  <script src="js/shuv.js" defer></script>
+</head>
+<body>
+<div class="page" id="top">
+
+  <!-- ===== HEADER: repeated on all pages. Keep them in sync. ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="Shuv, advance skate technology" width="440" height="89"></a>
+      <nav class="nav-desktop" aria-label="Main">
+        <a class="jello" href="index.html">home</a>
+        <a class="jello" href="index.html#tutorial">tutorial</a>
+        <a class="jello" href="index.html#pro">pro</a>
+        <a class="jello" href="index.html#safety">safety</a>
+        <a class="jello" href="index.html#contact">contact</a>
+        <a class="jello" href="privacy.html">privacy</a>
+        <a class="jello" href="terms.html">TOS</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ===== PHONE MENU: repeated on all pages. ===== -->
+  <div class="menu-backdrop" data-menu-close></div>
+  <div class="menu" id="menu" role="dialog" aria-label="Menu" aria-hidden="true" tabindex="-1">
+    <nav class="menu__nav" aria-label="Menu">
+      <a class="jello" href="index.html" data-menu-close>home</a>
+      <a class="jello" href="index.html#tutorial" data-menu-close>tutorial</a>
+      <a class="jello" href="index.html#pro" data-menu-close>pro</a>
+      <a class="jello" href="index.html#safety" data-menu-close>safety</a>
+      <a class="jello" href="index.html#contact" data-menu-close>contact</a>
+      <a class="jello" href="privacy.html" data-menu-close>privacy</a>
+      <a class="jello" href="terms.html" data-menu-close>TOS</a>
+    </nav>
+    <button class="menu__close jello" type="button" data-menu-close>close</button>
+  </div>
+
+  <main id="main">
+    <section class="doc-page">
+      <h1 class="outline doc-page__title doc-page__title--long">Manage your subscription</h1>
+      <div class="rule doc-page__rule"></div>
+      <div class="doc">
+
+        <p><strong>Shuv Pro is billed by Apple or Google, not by us.</strong> That means it is cancelled in your app store account, and restored by asking the store. We cannot cancel or refund it on your behalf, and <strong>deleting the app does not cancel anything</strong>. A subscription keeps renewing until it is cancelled where it was bought.</p>
+
+        <h2>Cancel on iPhone or iPad</h2>
+        <ol>
+          <li>Open the <strong>Settings</strong> app.</li>
+          <li>Tap your name at the very top.</li>
+          <li>Tap <strong>Subscriptions</strong>.</li>
+          <li>Tap <strong>Shuv: Learn Ollies</strong>.</li>
+          <li>Tap <strong>Cancel Subscription</strong> and confirm.</li>
+        </ol>
+        <p>You can also get there through the App Store: tap your picture in the top right, then <strong>Subscriptions</strong>. If Shuv is not listed, you are probably signed in to a different Apple Account from the one that bought it.</p>
+
+        <h2>Cancel on Android</h2>
+        <ol>
+          <li>Open the <strong>Google Play Store</strong>.</li>
+          <li>Tap your profile picture in the top right.</li>
+          <li>Tap <strong>Payments &amp; subscriptions</strong>, then <strong>Subscriptions</strong>.</li>
+          <li>Tap <strong>Shuv: Learn Ollies</strong>.</li>
+          <li>Tap <strong>Cancel subscription</strong> and confirm.</li>
+        </ol>
+        <p>If Shuv is not listed, check you are signed in to the same Google account that bought it. Play lets you switch accounts from that same profile menu.</p>
+
+        <h2>Cancel from inside the app</h2>
+        <p>Open Shuv and go to <strong>Profile</strong>, then <strong>Settings</strong>, then <strong>Manage subscription</strong>, and tap <strong>Cancel subscription</strong>. This hands you to the same screen in your app store, because that is the only place a cancellation can actually happen.</p>
+
+        <h2>What happens after you cancel</h2>
+        <p>Pro stays on until the end of the period you have already paid for, so cancelling on day two of a month does not cost you the other twenty eight days. Nothing is deleted: your clips, your streak, your session log and your freezes are all still there, and anything that needs Pro simply stops when the period ends.</p>
+        <p>Cancelling during the free trial stops it before any charge, and you keep Pro until the trial would have ended.</p>
+
+        <h2>Restore a subscription</h2>
+        <p>If you reinstalled Shuv, changed phone, or signed in somewhere new and Pro is not showing:</p>
+        <ol>
+          <li>Open Shuv and go to <strong>Profile</strong>, then <strong>Settings</strong>, then <strong>Manage subscription</strong>.</li>
+          <li>Tap <strong>Restore purchases</strong>.</li>
+        </ol>
+        <p>Two things have to line up for that to find anything. You need to be signed in to the <strong>same app store account</strong> that bought it, because restoring asks Apple or Google and not us, and a different store account genuinely has no purchase to find. And you need to be signed in to the <strong>same Shuv account</strong>, so the restored subscription lands on the right profile.</p>
+        <p>A subscription bought on Android does not restore on an iPhone, or the other way round. They are two separate purchases to two separate companies, and neither store can see the other.</p>
+
+        <h2>Refunds</h2>
+        <p>Refunds are handled by whoever took the payment, so we cannot issue one.</p>
+        <ul>
+          <li>Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></li>
+          <li>Google: <a href="https://play.google.com/store/account/subscriptions">play.google.com/store/account/subscriptions</a></li>
+        </ul>
+
+        <h2>Still stuck</h2>
+        <p>Email <a href="mailto:support@shuvskate.com">support@shuvskate.com</a> and tell us which phone you are on and which store account you bought it with. That is usually enough to work out what happened.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: repeated on all pages. ===== -->
+  <footer class="site-footer">
+    <div class="site-footer__links">
+      <a href="mailto:support@shuvskate.com">support@shuvskate.com</a>
+      <a href="mailto:privacy@shuvskate.com">privacy@shuvskate.com</a>
+      <a href="subscription.html">subscription</a>
+      <a href="privacy.html">privacy</a>
+      <a href="terms.html">TOS</a>
+    </div>
+    <div class="site-footer__small">Shuv. Ages 13+.</div>
+  </footer>
+</div>
+</body>
+</html>

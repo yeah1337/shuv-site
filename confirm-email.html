@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  SHUV: the confirm-new-email hand-off page.
+
+  WHY THIS EXISTS. Supabase's own {{ .ConfirmationURL }} ends at
+  /auth/v1/verify, which verifies the token and then redirects to the app
+  with the session in the URL FRAGMENT: shuv://confirm-email#access_token=…
+
+  The fragment is the one part of a URL that does not survive that trip.
+  Chrome on Android launches the custom scheme and routinely hands the app
+  an intent with everything after the # already gone, so Shuv opened to a
+  screen with no tokens and nothing to do. "A browser flashes, then the
+  app opens, then it says the link didn't carry what we needed" is exactly
+  that, and it is not a bug anyone can fix from inside the app.
+
+  So the email stops using Supabase's link and builds its own, carrying
+  {{ .TokenHash }} in the QUERY string — which does survive — to this
+  page, which forwards it to the app unchanged. Shuv verifies the hash
+  itself (supabase.auth.verifyOtp in app/confirm-email.js) and says so.
+
+  The page also has to work when the forward does not: a desktop browser
+  has no Shuv to open, and some in-app browsers refuse custom schemes
+  silently. Hence the visible fallback rather than a blank white page.
+
+  Save to: web/confirm-email.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening Shuv…</title>
+  <!-- A one-time link with a token in it has no business in an index. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="css/shuv.css">
+</head>
+<body>
+<div class="page">
+  <main class="reset-wrap">
+    <img src="email-assets/rash-think.png" alt="Rash, thinking it over" width="190">
+    <h1 class="outline">OPENING SHUV</h1>
+
+    <div id="fallback">
+      <p class="reset-note">
+        If Shuv did not open by itself, tap below. If nothing happens, open this
+        link on the phone that has Shuv installed.
+      </p>
+      <p><a class="btn jello" id="again" href="#">Open Shuv</a></p>
+      <p class="reset-note">
+        Confirmation links work once and expire after an hour. If this one has
+        been used, change the address again from Settings.
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="js/handoff.js" data-route="confirm-email" data-forward="query"></script>
+</body>
+</html>

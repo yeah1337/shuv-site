@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "S599LR3XTP.app.shuv.mp",
+        "paths": [
+          "/reset.html",
+          "/confirm-email.html"
+        ]
+      }
+    ]
+  }
+}

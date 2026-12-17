@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.shuv.mp",
+      "sha256_cert_fingerprints": [
+        "AD:CB:63:F0:21:04:A5:D9:41:FC:6B:81:A2:BB:6E:88:38:E0:B6:A6:16:18:C1:A1:7D:F7:6C:A0:43:BF:35:86"
+      ]
+    }
+  }
+]

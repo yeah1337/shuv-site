@@ -1,0 +1,160 @@
+# =============================================================================
+# NETLIFY CONFIG for the shuvskate.com deploy.
+#
+# This file sits at the ROOT of the site repo, not of the app repo. The site
+# repo is produced by `npm run site:deploy`, which splits shuv-mp/web out of
+# the main repository with git subtree — so what Netlify clones is this folder
+# and nothing else. See docs/HOSTING.md.
+#
+# publish = "." because the repo IS the web folder. There is no build step:
+# plain HTML, CSS and JS, which is the whole reason this site is cheap to
+# host and impossible to break at deploy time.
+# =============================================================================
+
+[build]
+  publish = "."
+  command = ""
+
+# -----------------------------------------------------------------------------
+# Headers.
+#
+# THE CONTENT-SECURITY-POLICY, and why it is the shape it is.
+#
+# This header used to be a comment saying there deliberately was none,
+# because the contact form and the unsubscribe page fetch supabase.co Edge
+# Functions from the browser (web/js/shuv.js) and a policy written without
+# that in mind breaks both in the worst way: the page renders, the form
+# looks fine, and submitting does nothing. That warning stands and is why
+# connect-src names the project below. The reason to write the policy
+# anyway is that this site serves a password-reset hand-off page; an
+# injected <script> on shuvskate.com would be reading recovery tokens off
+# the query string, so "nothing here is worth attacking" was never quite
+# true.
+#
+# IT IS A FULL ALLOWLIST, NOT A FILTER. default-src 'none' means anything
+# not named below is refused, so every content type the site actually uses
+# has to appear. The inventory, taken from the files rather than assumed:
+#
+#   script-src 'self'   web/js/shuv.js and web/js/handoff.js. NO inline
+#                       scripts and no hashes -- the three hand-off pages
+#                       each carried an inline block and now share
+#                       handoff.js, precisely so that editing one cannot
+#                       silently break it against a stale hash.
+#   style-src 'self'    web/css/shuv.css. Same story: the three inline
+#                       <style> blocks moved into it. No 'unsafe-inline'
+#                       and no 'unsafe-hashes', which is also why the
+#                       style="font-size:var(--big)" attribute those pages
+#                       carried is now a rule in the stylesheet.
+#   img-src 'self'      every image, the favicons and the og image are
+#                       local. The store badges are checked-in SVGs, not
+#                       hotlinked from Apple and Google.
+#   font-src 'self'     Michroma, self-hosted in assets/fonts. No Google
+#                       Fonts, no CDN. This also covers the <link
+#                       rel="preload" as="font"> on every doc page.
+#   connect-src         the contact form and the unsubscribe page, and
+#                       nothing else. Named in full; a wildcard
+#                       *.supabase.co would admit every project on the
+#                       platform, which is not the same promise.
+#
+# WHAT IS DELIBERATELY ABSENT. frame-src, media-src, worker-src and
+# manifest-src are all covered by default-src 'none' because the site has
+# no iframes, no audio or video, no service worker and no web app
+# manifest. Adding any of those means coming back here first.
+#
+# form-action 'none' AND THE CONTACT FORM. The form has no action
+# attribute and is submitted by fetch with preventDefault, so nothing is
+# ever natively submitted and 'none' costs nothing. What it buys: if
+# shuv.js ever fails to load, the browser's fallback would GET this page
+# with the sender's name, email address and message in the query string,
+# which lands in the access log and in any Referer that follows. Blocking
+# that is strictly better than the reload it replaces, which was useless
+# anyway.
+#
+# NOT COVERED BY ANY OF THIS: the shuv:// hand-off. Top-level navigation
+# to a custom scheme is not a fetch, and navigate-to was never shipped by
+# anybody, so no directive here restricts it. Worth knowing before trying
+# to work out which directive to add when a hand-off breaks -- it will not
+# be this header.
+#
+# NO report-uri. There is nowhere to send reports; Netlify offers no
+# collector and standing up one for a five page static site is not worth
+# it. The cost is that a violation in the field is invisible, which is the
+# argument for testing the policy against the real header before deploying
+# rather than after -- see docs/HOSTING.md.
+# -----------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://vcyamzufnzrfrnkkqihu.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # The site asks for no device permissions at all; say so explicitly.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    # Clickjacking. Nothing here is meant to be framed by anyone.
+    # frame-ancestors above is the modern form and overrides this where
+    # both are understood; this stays for the browsers that only read it.
+    X-Frame-Options = "DENY"
+
+# -----------------------------------------------------------------------------
+# THE TWO FILES THAT DECIDE WHO OWNS A RESET LINK.
+#
+# C9 of the 2026-12-04 audit. These are what bind shuvskate.com to the Shuv
+# app, so that a verified App Link or Universal Link carries the recovery
+# token instead of `shuv://`, which any app on the phone can claim. If
+# either file stops being served correctly, verification quietly fails and
+# the token goes back over the custom scheme -- so this is not cosmetic
+# plumbing, it is the control.
+#
+# apple-app-site-association HAS NO FILE EXTENSION, deliberately: Apple
+# fetches it by that exact name. Netlify cannot guess a type from a name
+# with no suffix, and Apple requires application/json, so it is set here by
+# hand. This is the step that is easy to miss and produces a Universal Link
+# that silently does not work.
+#
+# An hour of cache, not a year: iOS fetches the association at install and
+# at App Store update and then rarely again, and Android verifies at
+# install, so a wrong file is already sticky on the devices that have it.
+# The one thing worth keeping cheap is fixing it for everyone who has not
+# installed yet.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"
+
+# A week, not a year, and not immutable. These filenames are stable and
+# hand-managed — there is no content hash in them — so a long cache
+# strands viewers on an old image the next time one is redrawn.
+#
+# THIS WAS A WEEK AND THE WEEK BIT. The comment here used to argue that
+# 604800 was "long enough to matter and short enough to recover from",
+# which is a fine sentence and was wrong in practice: the friend
+# illustration was replaced, deployed correctly, verified byte for byte
+# on the server, and the browser kept showing the old one. Nothing was
+# broken and there was nothing to debug, which is the worst kind of
+# wrong.
+#
+# An hour instead. Netlify sends an ETag, so a revalidation on an
+# unchanged image is a 304 and costs almost nothing; the only thing a
+# longer max-age buys is skipping that round trip. Worth raising again
+# once the art stops moving — after launch, not before.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Same reasoning, and more pressing: these are fetched by mail clients,
+# which cache far harder than browsers and ignore most of what we say.
+# Gmail in particular proxies and caches images on its own servers, so
+# an image that goes out wrong can stay wrong past any header we set.
+# The cigarette version of rash-hero sat here for a fortnight.
+[[headers]]
+  for = "/email-assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
